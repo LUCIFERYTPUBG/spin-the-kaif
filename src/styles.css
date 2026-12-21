@@ -2,7 +2,22 @@
 :root{color-scheme:dark;--gold:#e2a04e;--navy:#14234e;--ice:#e5f7fa}
 html{min-height:100%;background:#101827}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 10%,#253b61 0,#111b31 62%,#0b1220 100%);color:#fff;font-family:Arial,sans-serif}
-.phone{width:min(100%,560px);min-height:100dvh;margin:auto;padding:0 8px 14px;background:transparent}
+
+/* Original Spin The Bottle intro / loading screen */
+.loading-screen{position:fixed;z-index:1000;inset:0;display:grid;place-items:center;overflow:hidden;background-color:#82ad49;background-image:radial-gradient(ellipse at 50% 45%,#91b955 0%,#83ad49 60%,#739b3d 100%),url('../assets/loading-pattern.svg');background-repeat:no-repeat,repeat;background-size:cover,180px 180px;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+.loading-screen:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#d1e98b0b 0%,transparent 38%,#3f712b10 100%),radial-gradient(ellipse at center,transparent 44%,#426d2e16 100%)}
+.loading-content{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateY(-.5vh);padding:0 14px}
+.splash-title{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.86;white-space:nowrap;filter:drop-shadow(0 5px 1px #8e4b18a8)}
+.splash-spin{display:block;font-family:Impact,"Arial Black",system-ui,sans-serif;font-size:clamp(108px,24vw,174px);font-weight:1000;letter-spacing:-.055em;line-height:.88;color:#ffad22;background:linear-gradient(180deg,#ffd34d 0%,#ffb82d 42%,#f58d17 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px #f3a126;text-shadow:0 2px 0 #ffda68,0 5px 0 #d87917,0 8px 2px #a64f16;transform:scaleX(.9) rotate(-1deg);transform-origin:center}
+.splash-subtitle{display:flex;align-items:baseline;justify-content:center;gap:clamp(5px,1.5vw,12px);margin-top:3px;line-height:.9;transform:rotate(-2deg) scaleX(.98);transform-origin:center}
+.splash-the{font-family:Impact,"Arial Black",system-ui,sans-serif;font-size:clamp(34px,8.8vw,62px);font-weight:1000;letter-spacing:-.045em;color:#ffb42b;text-shadow:0 1px 0 #ffdc6b,0 4px 0 #d87917,0 7px 2px #995018}
+.splash-bottle{font-family:Impact,"Arial Black",system-ui,sans-serif;font-size:clamp(58px,13vw,96px);font-weight:1000;letter-spacing:-.045em;color:#ffb42b;text-shadow:0 1px 0 #ffdc6b,0 4px 0 #d87917,0 7px 2px #995018}
+.loading-track{position:relative;width:min(52vw,360px);height:21px;margin-top:clamp(42px,7vw,56px);padding:3px;overflow:hidden;border:1px solid #eaf4e4;border-radius:100px;background:#fff;box-shadow:0 1px 2px #456c2c55,inset 0 1px 2px #a9c68d}
+.loading-progress{width:0%;height:100%;border-radius:100px;background:linear-gradient(180deg,#b9e45f 0%,#9bd143 100%);box-shadow:inset 0 1px 1px #edffbd;animation:loading-fill 3.25s cubic-bezier(.14,.72,.24,1) forwards}
+@keyframes loading-fill{0%{width:0%}8%{width:8%}100%{width:100%}}
+.loading-screen.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.phone{width:min(100%,560px);min-height:100dvh;margin:auto;padding:0 8px 14px;background:transparent;opacity:0;visibility:hidden;transition:opacity .5s ease}
+.phone.is-ready{opacity:1;visibility:visible}
 
 /* Reference-matched tabletop with three independently selectable wood finishes. */
 .arena{--board-image:url('../assets/board-blue.svg');--flower-image:url('../assets/flower-blue.svg');position:relative;isolation:isolate;width:100%;height:clamp(540px,116vw,760px);min-height:min(540px,calc(100dvh - 100px));max-height:calc(100dvh - 78px);overflow:hidden;border:0;border-radius:0;background-color:#234b9b;background-image:var(--board-image);background-size:100% 100%;background-position:center;box-shadow:inset 0 0 45px #091b48a8,0 8px 28px #0006;transition:background-color .55s ease,filter .55s ease}
@@ -43,4 +58,4 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 10%,#25
 .listrow{padding:10px 4px;border-bottom:1px solid #ddd;font-size:13px}
 @media(max-width:420px){.phone{padding-inline:0}.arena{height:calc(100dvh - 185px);min-height:490px;max-height:690px}.hud{padding-left:13px;padding-right:13px;gap:4px}.balance{min-width:62px;font-size:14px}.heart{font-size:32px}.hud-actions{gap:4px}.hud-actions button,.refresh{width:34px;height:34px;flex-basis:34px;font-size:17px}.hud-status{gap:2px}.refresh{font-size:23px}.theme-switcher{right:13px;top:73px}}
 @media(min-width:600px){.phone{border-inline:1px solid #3e5480}.arena{height:min(76vh,860px);min-height:620px}}
-@media(prefers-reduced-motion:reduce){.arena,.flower,.theme-switcher{transition:none}.bottle.spinning{animation-duration:2s}}
+@media(prefers-reduced-motion:reduce){.arena,.flower,.theme-switcher{transition:none}.bottle.spinning{animation-duration:2s}.loading-progress{animation-duration:1.5s}.loading-screen{transition:none}}
