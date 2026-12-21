@@ -1,0 +1,24 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#e2a04e;--navy:#14234e;--ice:#d8e7e5}
+body{margin:0;background:#0b1020;color:#fff;font-family:Arial,sans-serif}
+.phone{width:min(100%,520px);min-height:100dvh;margin:auto;padding:7px 8px 14px;background:radial-gradient(ellipse at 50% 35%,#31518a,#182d61 65%,#0d1a40)}
+.hud{height:43px;display:flex;align-items:center;justify-content:space-between}
+.balance{display:flex;align-items:center;gap:5px;font-size:14px}.heart{font-size:24px;color:#ff684d}
+.hud-actions{display:flex;gap:6px}.hud-actions button{width:30px;height:30px;border-radius:50%;border:1px solid #f0c27e;background:linear-gradient(#f0bb70,#b86d31);color:white;font-size:15px;box-shadow:0 2px 5px #0008}
+.arena{height:min(68vh,690px);min-height:490px;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#b9d1cd 0,#a7c4c0 45%,#8aa9a7 100%);border:5px solid #d9e9e6;box-shadow:inset 0 0 35px #547a7a,0 0 12px #bfe8e6aa}
+.arena:before{content:"";position:absolute;inset:9px;border:1px solid #e9f4ed88;background:repeating-linear-gradient(12deg,transparent 0 7px,#ffffff08 8px 9px)}
+.arena-border{position:absolute;inset:0;border:2px solid #718e92;pointer-events:none}
+.flower{position:absolute;left:50%;top:50%;width:210px;height:210px;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#d6e7df 0 9%,transparent 10%),repeating-conic-gradient(from 0deg,#d6e7df55 0deg 13deg,transparent 13deg 30deg);opacity:.9}
+.flower span{font-size:150px;color:#e3f0e8aa;text-shadow:0 0 12px #fff}
+.player{position:absolute;display:grid;justify-items:center;gap:3px;background:transparent;border:0;color:#fff;text-shadow:0 1px 4px #000;font-size:10px;z-index:2}
+.avatar{width:54px;height:54px;border:3px solid #e6e6e6;border-radius:9px;background:linear-gradient(145deg,#293d60,#0d1730);display:grid;place-items:center;font-size:30px;box-shadow:0 2px 8px #0009}
+.p1{top:5%;left:50%;transform:translateX(-50%)}.p2{right:4%;top:42%}.p3{bottom:5%;left:50%;transform:translateX(-50%)}.p4{left:4%;top:42%}
+.bottle{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-42deg);border:0;background:transparent;font-size:47px;filter:drop-shadow(0 5px 5px #315b5a);cursor:pointer}
+.bottle.spinning{animation:spin 1.1s linear infinite}@keyframes spin{to{transform:translate(-50%,-50%) rotate(678deg)}}
+.prompt{position:absolute;z-index:4;top:20%;left:10%;right:10%;text-align:center;font-weight:bold;font-size:14px;color:#fff;text-shadow:0 1px 5px #233}
+.turn{position:absolute;bottom:14%;left:0;right:0;text-align:center;font-size:11px;color:#fff;text-shadow:0 1px 4px #000}
+.telegram-chat{margin-top:7px;min-height:125px;padding:7px 8px;border-radius:7px;background:#f1f0ed;color:#222;font-size:12px}
+.quick-reactions{display:flex;gap:14px;padding:3px 0 8px;font-size:19px}.chat-message{padding:7px 3px;border-top:1px solid #ddd}.muted{color:#888}
+.bottom-actions{display:flex;gap:7px;margin-top:8px}.bottom-actions button{flex:1;padding:10px 3px;border:1px solid #edbd78;border-radius:6px;background:linear-gradient(#e8b36b,#a95e2d);color:white;font-weight:bold}
+.modal{width:min(92vw,460px);max-height:82vh;overflow:auto;background:#f8f8f5;color:#222;border:0;border-radius:12px;padding:20px;box-shadow:0 12px 50px #000b}.modal::backdrop{background:#0009}.x{float:right;border:0;background:transparent;font-size:27px;color:#555}.modal h2{font-size:18px;margin:3px 0 15px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tile{padding:13px 4px;border:1px solid #d6d6d6;border-radius:7px;text-align:center;background:#fff;font-size:12px}.listrow{padding:10px 4px;border-bottom:1px solid #ddd;font-size:13px}
+@media(min-width:600px){.phone{border-inline:1px solid #3e5480}}
