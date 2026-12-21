@@ -3,12 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#234b9b">
+  <meta name="theme-color" content="#83ae49">
   <meta name="description" content="Spin The KAIF — bottle game">
   <title>Spin The KAIF</title>
   <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
+  <section class="loading-screen" id="loading-screen" role="status" aria-label="Spin The Bottle yuklanmoqda">
+    <div class="loading-content">
+      <div class="splash-title" aria-label="SPIN the Bottle">
+        <span class="splash-spin">SPIN</span>
+        <span class="splash-subtitle"><span class="splash-the">the</span><span class="splash-bottle">Bottle</span></span>
+      </div>
+      <div class="loading-track" aria-hidden="true">
+        <div class="loading-progress" id="loading-progress"></div>
+      </div>
+    </div>
+  </section>
+
   <main class="phone">
     <section class="arena" id="game-board" data-theme="blue" aria-label="Spin The KAIF o'yin stoli">
       <header class="hud">
