@@ -1,24 +1,46 @@
 *{box-sizing:border-box}
-:root{color-scheme:dark;--gold:#e2a04e;--navy:#14234e;--ice:#d8e7e5}
-body{margin:0;background:#0b1020;color:#fff;font-family:Arial,sans-serif}
-.phone{width:min(100%,520px);min-height:100dvh;margin:auto;padding:7px 8px 14px;background:radial-gradient(ellipse at 50% 35%,#31518a,#182d61 65%,#0d1a40)}
-.hud{height:43px;display:flex;align-items:center;justify-content:space-between}
-.balance{display:flex;align-items:center;gap:5px;font-size:14px}.heart{font-size:24px;color:#ff684d}
-.hud-actions{display:flex;gap:6px}.hud-actions button{width:30px;height:30px;border-radius:50%;border:1px solid #f0c27e;background:linear-gradient(#f0bb70,#b86d31);color:white;font-size:15px;box-shadow:0 2px 5px #0008}
-.arena{height:min(68vh,690px);min-height:490px;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#b9d1cd 0,#a7c4c0 45%,#8aa9a7 100%);border:5px solid #d9e9e6;box-shadow:inset 0 0 35px #547a7a,0 0 12px #bfe8e6aa}
-.arena:before{content:"";position:absolute;inset:9px;border:1px solid #e9f4ed88;background:repeating-linear-gradient(12deg,transparent 0 7px,#ffffff08 8px 9px)}
-.arena-border{position:absolute;inset:0;border:2px solid #718e92;pointer-events:none}
-.flower{position:absolute;left:50%;top:50%;width:210px;height:210px;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#d6e7df 0 9%,transparent 10%),repeating-conic-gradient(from 0deg,#d6e7df55 0deg 13deg,transparent 13deg 30deg);opacity:.9}
-.flower span{font-size:150px;color:#e3f0e8aa;text-shadow:0 0 12px #fff}
-.player{position:absolute;display:grid;justify-items:center;gap:3px;background:transparent;border:0;color:#fff;text-shadow:0 1px 4px #000;font-size:10px;z-index:2}
-.avatar{width:54px;height:54px;border:3px solid #e6e6e6;border-radius:9px;background:linear-gradient(145deg,#293d60,#0d1730);display:grid;place-items:center;font-size:30px;box-shadow:0 2px 8px #0009}
-.p1{top:5%;left:50%;transform:translateX(-50%)}.p2{right:4%;top:42%}.p3{bottom:5%;left:50%;transform:translateX(-50%)}.p4{left:4%;top:42%}
-.bottle{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-42deg);border:0;background:transparent;font-size:47px;filter:drop-shadow(0 5px 5px #315b5a);cursor:pointer}
-.bottle.spinning{animation:spin 1.1s linear infinite}@keyframes spin{to{transform:translate(-50%,-50%) rotate(678deg)}}
-.prompt{position:absolute;z-index:4;top:20%;left:10%;right:10%;text-align:center;font-weight:bold;font-size:14px;color:#fff;text-shadow:0 1px 5px #233}
-.turn{position:absolute;bottom:14%;left:0;right:0;text-align:center;font-size:11px;color:#fff;text-shadow:0 1px 4px #000}
+:root{color-scheme:dark;--gold:#e2a04e;--navy:#14234e;--ice:#e5f7fa}
+html{min-height:100%;background:#101827}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 10%,#253b61 0,#111b31 62%,#0b1220 100%);color:#fff;font-family:Arial,sans-serif}
+.phone{width:min(100%,560px);min-height:100dvh;margin:auto;padding:0 8px 14px;background:transparent}
+
+/* Reference-matched tabletop with three independently selectable wood finishes. */
+.arena{--board-image:url('../assets/board-blue.svg');--flower-image:url('../assets/flower-blue.svg');position:relative;isolation:isolate;width:100%;height:clamp(540px,116vw,760px);min-height:min(540px,calc(100dvh - 100px));max-height:calc(100dvh - 78px);overflow:hidden;border:0;border-radius:0;background-color:#234b9b;background-image:var(--board-image);background-size:100% 100%;background-position:center;box-shadow:inset 0 0 45px #091b48a8,0 8px 28px #0006;transition:background-color .55s ease,filter .55s ease}
+.arena[data-theme="blue"]{--board-image:url('../assets/board-blue.svg');--flower-image:url('../assets/flower-blue.svg')}
+.arena[data-theme="aqua"]{--board-image:url('../assets/board-aqua.svg');--flower-image:url('../assets/flower-aqua.svg')}
+.arena[data-theme="amber"]{--board-image:url('../assets/board-amber.svg');--flower-image:url('../assets/flower-amber.svg')}
+.arena:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,#071b3b22,transparent 13%,transparent 87%,#071b3b25),linear-gradient(180deg,#07152a30,transparent 17%,transparent 84%,#07152a32);mix-blend-mode:multiply}
+.arena:after{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;background:url('../assets/ice-frame.svg') center/100% 100% no-repeat;filter:drop-shadow(0 0 2px #e7fbff80)}
+.hud{position:absolute;z-index:9;top:0;left:0;right:0;height:62px;padding:7px 19px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:7px}
+.balance{display:flex;align-items:center;gap:5px;min-width:84px;padding-top:1px;font-size:16px;text-shadow:0 1px 3px #18304d}
+.heart{font-size:37px;line-height:1;color:#ff5a2e;-webkit-text-stroke:1px #fff;text-shadow:0 1px 3px #742d1b;filter:drop-shadow(0 1px 2px #1117)}
+.hud-actions{display:flex;align-items:flex-start;justify-content:center;gap:clamp(4px,2vw,13px);flex:1}
+.hud-actions button,.refresh{display:grid;place-items:center;flex:0 0 39px;width:39px;height:39px;border-radius:50%;border:1px solid #f6c17a;background:linear-gradient(145deg,#f3b96d 0%,#d88a3d 55%,#b76a2f 100%);color:#fff;font-size:20px;line-height:1;text-shadow:0 1px 2px #9b5b29;box-shadow:0 2px 5px #12213a88,inset 0 1px 2px #fff8;cursor:pointer}
+.hud-actions button:active,.refresh:active,.theme-switcher:active{transform:translateY(1px) scale(.97)}
+.hud-status{display:flex;align-items:center;gap:3px;padding-top:7px;font-size:10px;color:#f7ffff;text-shadow:0 1px 3px #102446;white-space:nowrap}
+.hud-status span{opacity:.8}.hud-status b{font-size:14px}
+.refresh{flex-basis:39px;width:39px;height:39px;margin-top:-7px;font-size:26px}
+.arena-border{position:absolute;z-index:7;inset:0;pointer-events:none;border:1px solid #dff8ff22;box-shadow:inset 0 0 14px #eafaff14}
+.flower{position:absolute;z-index:1;left:50%;top:53%;width:82%;height:100%;transform:translate(-50%,-50%);background-image:var(--flower-image);background-position:center;background-size:100% 100%;background-repeat:no-repeat;opacity:.94;pointer-events:none;transition:opacity .5s ease,filter .5s ease}
+.theme-switcher{position:absolute;z-index:10;right:17px;top:80px;display:grid;place-items:center;width:43px;height:43px;border:1px solid #8fb3c7;border-radius:50%;background:linear-gradient(145deg,#26466e,#102747);color:#fff;font-size:23px;box-shadow:0 3px 10px #07152c88,inset 0 1px 2px #ffffff36;cursor:pointer;transition:transform .2s ease,background .4s ease}
+.theme-switcher span{filter:drop-shadow(0 1px 1px #0007)}
+.players{position:absolute;inset:0;z-index:3;pointer-events:none}
+.player{position:absolute;display:grid;justify-items:center;gap:3px;padding:0;background:transparent;border:0;color:#fff;text-shadow:0 1px 4px #000;font-size:11px;pointer-events:auto;cursor:pointer}
+.avatar{width:clamp(54px,17vw,92px);height:clamp(54px,17vw,92px);border:3px solid #d8e8f5;border-radius:10px;background:linear-gradient(145deg,#293d60,#0d1730);display:grid;place-items:center;font-size:clamp(28px,7vw,48px);box-shadow:0 2px 8px #0009,0 0 0 2px #14294c88;overflow:hidden}
+.p1{top:15%;left:50%;transform:translateX(-50%)}.p2{right:4%;top:43%}.p3{bottom:8%;left:50%;transform:translateX(-50%)}.p4{left:4%;top:43%}
+.bottle{position:absolute;z-index:5;left:50%;top:51%;transform:translate(-50%,-50%) rotate(-42deg);border:0;background:transparent;font-size:clamp(52px,12vw,76px);filter:drop-shadow(0 5px 5px #102f4a);cursor:pointer}
+.bottle.spinning{animation:spin 1.1s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(678deg)}}
+.prompt{position:absolute;z-index:6;top:29%;left:10%;right:10%;text-align:center;font-weight:bold;font-size:15px;color:#fff;text-shadow:0 1px 5px #122344;pointer-events:none}
+.turn{position:absolute;z-index:6;bottom:17%;left:0;right:0;text-align:center;font-size:12px;color:#fff;text-shadow:0 1px 4px #000;pointer-events:none}
 .telegram-chat{margin-top:7px;min-height:125px;padding:7px 8px;border-radius:7px;background:#f1f0ed;color:#222;font-size:12px}
 .quick-reactions{display:flex;gap:14px;padding:3px 0 8px;font-size:19px}.chat-message{padding:7px 3px;border-top:1px solid #ddd}.muted{color:#888}
 .bottom-actions{display:flex;gap:7px;margin-top:8px}.bottom-actions button{flex:1;padding:10px 3px;border:1px solid #edbd78;border-radius:6px;background:linear-gradient(#e8b36b,#a95e2d);color:white;font-weight:bold}
-.modal{width:min(92vw,460px);max-height:82vh;overflow:auto;background:#f8f8f5;color:#222;border:0;border-radius:12px;padding:20px;box-shadow:0 12px 50px #000b}.modal::backdrop{background:#0009}.x{float:right;border:0;background:transparent;font-size:27px;color:#555}.modal h2{font-size:18px;margin:3px 0 15px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tile{padding:13px 4px;border:1px solid #d6d6d6;border-radius:7px;text-align:center;background:#fff;font-size:12px}.listrow{padding:10px 4px;border-bottom:1px solid #ddd;font-size:13px}
-@media(min-width:600px){.phone{border-inline:1px solid #3e5480}}
+.modal{width:min(92vw,460px);max-height:82vh;overflow:auto;background:#f8f8f5;color:#222;border:0;border-radius:12px;padding:20px;box-shadow:0 12px 50px #000b}
+.modal::backdrop{background:#0009}.x{float:right;border:0;background:transparent;font-size:27px;color:#555}
+.modal h2{font-size:18px;margin:3px 0 15px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.tile{padding:13px 4px;border:1px solid #d6d6d6;border-radius:7px;text-align:center;background:#fff;font-size:12px}
+.listrow{padding:10px 4px;border-bottom:1px solid #ddd;font-size:13px}
+@media(max-width:420px){.phone{padding-inline:0}.arena{height:calc(100dvh - 185px);min-height:490px;max-height:690px}.hud{padding-left:13px;padding-right:13px;gap:4px}.balance{min-width:62px;font-size:14px}.heart{font-size:32px}.hud-actions{gap:4px}.hud-actions button,.refresh{width:34px;height:34px;flex-basis:34px;font-size:17px}.hud-status{gap:2px}.refresh{font-size:23px}.theme-switcher{right:13px;top:73px}}
+@media(min-width:600px){.phone{border-inline:1px solid #3e5480}.arena{height:min(76vh,860px);min-height:620px}}
+@media(prefers-reduced-motion:reduce){.arena,.flower,.theme-switcher{transition:none}.bottle.spinning{animation-duration:2s}}
