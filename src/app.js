@@ -68,3 +68,35 @@ if (window.Telegram?.WebApp) {
   window.Telegram.WebApp.ready();
   window.Telegram.WebApp.expand();
 }
+
+// Keep the exact intro visible while the game screen and its assets initialize.
+(() => {
+  const splash = document.getElementById('loading-screen');
+  const gameApp = document.querySelector('.phone');
+  if (!splash || !gameApp) return;
+
+  const minimumSplashTime = 3250;
+  const startedAt = performance.now();
+  let hasStartedClosing = false;
+
+  const revealGame = () => {
+    if (hasStartedClosing) return;
+    hasStartedClosing = true;
+
+    const remaining = Math.max(0, minimumSplashTime - (performance.now() - startedAt));
+    window.setTimeout(() => {
+      splash.classList.add('is-leaving');
+      gameApp.classList.add('is-ready');
+      window.setTimeout(() => splash.remove(), 650);
+    }, remaining);
+  };
+
+  if (document.readyState === 'complete') {
+    revealGame();
+  } else {
+    window.addEventListener('load', revealGame, { once: true });
+  }
+
+  // Safety fallback: a slow third-party script must not trap the user on the splash.
+  window.setTimeout(revealGame, 6500);
+})();
